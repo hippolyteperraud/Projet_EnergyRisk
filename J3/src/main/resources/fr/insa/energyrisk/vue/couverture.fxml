@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- FenetreCouverture (diagramme 01) : UC4, que risque le portefeuille et quelle couverture réduit le plus ce risque. Maquette sans contrôleur. -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      spacing="10" prefWidth="1150" prefHeight="720">
+  <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+  <Label text="Maquette : cet écran est réalisé au jalon J4." styleClass="discret"/>
+  <HBox spacing="12" alignment="CENTER_LEFT">
+    <Label text="Couverture" styleClass="titre"/>
+    <ProgressIndicator fx:id="indicateurActivite" visible="false" prefWidth="20" prefHeight="20"/>
+  </HBox>
+  <Label fx:id="libelleSens" wrapText="true" minHeight="-Infinity"
+         text="Combien de contrats à terme faut-il pour protéger vos positions physiques d'une variation des prix ?"/>
+
+  <HBox spacing="10">
+    <VBox styleClass="carte" spacing="2" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+      <Label text="Exposition physique" styleClass="discret"/>
+      <Label fx:id="valeurPhysique" text="–" styleClass="carte-valeur"/>
+      <Label text="vos stocks et livraisons promises" styleClass="discret"/>
+    </VBox>
+    <VBox styleClass="carte" spacing="2" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+      <Label text="Exposition de vos contrats" styleClass="discret"/>
+      <Label fx:id="valeurContrats" text="–" styleClass="carte-valeur"/>
+      <Label fx:id="detailContrats" styleClass="discret"/>
+    </VBox>
+    <VBox styleClass="carte" spacing="2" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+      <Label text="Exposition nette" styleClass="discret"/>
+      <Label fx:id="valeurNette" text="–" styleClass="carte-valeur"/>
+      <Label text="ce que les contrats ne compensent pas" styleClass="discret"/>
+    </VBox>
+    <VBox styleClass="carte" spacing="2" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+      <Label fx:id="titrePerte" text="Perte possible aujourd'hui" styleClass="discret"/>
+      <Label fx:id="valeurPerte" text="–" styleClass="carte-valeur"/>
+      <Label fx:id="detailPerte" styleClass="discret"/>
+    </VBox>
+  </HBox>
+
+  <VBox styleClass="conclusion" spacing="4">
+    <Label fx:id="libelleResultat" text="Calcul en cours…" styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+    <Label fx:id="libelleAjustement" wrapText="true" minHeight="-Infinity"/>
+  </VBox>
+
+  <HBox spacing="12" VBox.vgrow="ALWAYS">
+    <VBox spacing="6" HBox.hgrow="ALWAYS" prefWidth="680">
+      <Label text="Comparer les couvertures" styleClass="sous-titre"/>
+      <TableView fx:id="tableCouvertures" VBox.vgrow="ALWAYS" minHeight="170">
+        <placeholder><Label text="–"/></placeholder>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+      </TableView>
+      <Label wrapText="true" minHeight="-Infinity" styleClass="discret"
+             text="Naïve : même montant, en sens inverse, sur le contrat du produit. Meilleur contrat : pour chaque produit, le contrat qui suit le mieux son prix. Variance minimale : la combinaison de contrats qui réduit le plus les variations de valeur."/>
+      <Label fx:id="libelleDefinitions" wrapText="true" minHeight="-Infinity" styleClass="discret"/>
+    </VBox>
+    <BarChart fx:id="graphiquePertes" styleClass="graphique-couverture" prefWidth="410" minWidth="340"
+              legendVisible="false" title="Perte possible selon la couverture ($)">
+      <xAxis><NumberAxis tickLabelRotation="-45"/></xAxis>
+      <yAxis><CategoryAxis/></yAxis>
+    </BarChart>
+  </HBox>
+
+  <TitledPane text="Détail par produit : ce que la variance minimale laisse sur chaque produit (risque de base)"
+              expanded="false" animated="false">
+    <TableView fx:id="tableProduits" prefHeight="150">
+      <placeholder><Label text="–"/></placeholder>
+      <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+    </TableView>
+  </TitledPane>
+  <Label fx:id="libelleCalcul" wrapText="true" minHeight="-Infinity" styleClass="discret"/>
+</VBox>
