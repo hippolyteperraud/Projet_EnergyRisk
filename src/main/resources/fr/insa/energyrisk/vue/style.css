@@ -1,0 +1,130 @@
+/* EnergyRisk : couleurs de la page de garde (pétrole #1F4A47, corail #D2694B, gris #525D5E). */
+.root {
+    -fx-font-size: 13px;
+    -fx-accent: #1F4A47;
+    -fx-focus-color: #D2694B;
+}
+
+.titre {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F4A47;
+}
+
+.discret {
+    -fx-text-fill: #525D5E;
+}
+
+.barre-etat {
+    -fx-background-color: #E3ECEB;
+    -fx-border-color: #1F4A47 transparent transparent transparent;
+}
+
+.ecran-a-venir {
+    -fx-padding: 24;
+    -fx-spacing: 10;
+}
+
+.sous-titre {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F4A47;
+}
+
+.totaux {
+    -fx-font-weight: bold;
+    -fx-padding: 4 0 0 0;
+}
+
+.erreur {
+    -fx-text-fill: #B23A1F;
+}
+
+.conclusion {
+    -fx-background-color: #E3ECEB;
+    -fx-padding: 8 10 8 10;
+}
+
+/* Écran Risque : barres pâles, deux traits de VaR bien distincts. */
+.histogramme-pertes .default-color0.chart-bar {
+    -fx-bar-fill: #9DB8B5;
+}
+
+.trait-var-historique {
+    -fx-stroke: #152D2B;
+    -fx-stroke-width: 2.5;
+}
+
+.trait-var-parametrique {
+    -fx-stroke: #2F6DB5;
+    -fx-stroke-width: 2.5;
+    -fx-stroke-dash-array: 8 5;
+}
+
+/* Écran Crises : deux couleurs bien distinctes ; le pointillé laisse voir les deux courbes quand elles se superposent. */
+.graphique-crise .default-color0.chart-series-line {
+    -fx-stroke: #D2694B;
+}
+
+.graphique-crise .default-color1.chart-series-line {
+    -fx-stroke: #1F4A47;
+    -fx-stroke-dash-array: 8 5;
+}
+
+.graphique-crise .default-color0.chart-line-symbol {
+    -fx-background-color: #D2694B, white;
+}
+
+.graphique-crise .default-color1.chart-line-symbol {
+    -fx-background-color: #1F4A47, white;
+}
+
+/* Écran Couverture : quatre cartes, la couverture la plus efficace mise en évidence. */
+.carte {
+    -fx-background-color: #F2F6F5;
+    -fx-border-color: #C9D8D6;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 8 12 8 12;
+}
+
+.carte-valeur {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F4A47;
+}
+
+.ligne-retenue {
+    -fx-font-weight: bold;
+}
+
+.graphique-couverture .default-color0.chart-bar {
+    -fx-bar-fill: #1F4A47;
+}
+
+/* Écrans de l'IA : verdict de chaque réponse. */
+.verdict-juste {
+    -fx-text-fill: #1F7A4D;
+    -fx-font-weight: bold;
+}
+
+.verdict-approche {
+    -fx-text-fill: #B7791F;
+    -fx-font-weight: bold;
+}
+
+.verdict-faux {
+    -fx-text-fill: #B23A1F;
+    -fx-font-weight: bold;
+}
+
+/* Une ligne choisie est foncée : son texte doit rester lisible. */
+.table-row-cell:filled:selected .texte-question {
+    -fx-fill: white;
+}
+
+.table-row-cell:filled:selected .texte-reussite,
+.table-row-cell:filled:selected .verdict-juste,
+.table-row-cell:filled:selected .verdict-approche,
+.table-row-cell:filled:selected .verdict-faux {
+    -fx-text-fill: white;
+}

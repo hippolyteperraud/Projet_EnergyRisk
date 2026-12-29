@@ -1,0 +1,223 @@
+{
+  "version": "raisonnement-v1",
+  "famille": "RAISONNEMENT",
+  "description": "Neuf questions de raisonnement (sens du risque, choix du contrat, niveau de couverture, pire scénario…) posées sur cinq portefeuilles, de 2 à 12 positions, à prix figés. Les portefeuilles sont choisis pour que la bonne réponse ne dépende pas de la précision d'un calcul, et pour qu'elle change d'un portefeuille à l'autre.",
+  "instruments": {
+    "WTI": {
+      "libelle": "Pétrole WTI (Cushing)",
+      "type": "physique",
+      "unite": "baril",
+      "taille": 1,
+      "prix": 61.37
+    },
+    "BRENT": {
+      "libelle": "Pétrole Brent (Europe)",
+      "type": "physique",
+      "unite": "baril",
+      "taille": 1,
+      "prix": 65.12
+    },
+    "ESSENCE": {
+      "libelle": "Essence (New York)",
+      "type": "physique",
+      "unite": "gallon",
+      "taille": 1,
+      "prix": 1.874
+    },
+    "FIOUL": {
+      "libelle": "Fioul domestique (New York)",
+      "type": "physique",
+      "unite": "gallon",
+      "taille": 1,
+      "prix": 2.213
+    },
+    "KEROSENE": {
+      "libelle": "Kérosène aviation (golfe du Mexique)",
+      "type": "physique",
+      "unite": "gallon",
+      "taille": 1,
+      "prix": 2.158
+    },
+    "DIESEL_LA": {
+      "libelle": "Diesel (Los Angeles)",
+      "type": "physique",
+      "unite": "gallon",
+      "taille": 1,
+      "prix": 2.297
+    },
+    "PROPANE": {
+      "libelle": "Propane (Mont Belvieu)",
+      "type": "physique",
+      "unite": "gallon",
+      "taille": 1,
+      "prix": 0.712
+    },
+    "GAZ": {
+      "libelle": "Gaz naturel (Henry Hub)",
+      "type": "physique",
+      "unite": "MMBtu",
+      "taille": 1,
+      "prix": 3.46
+    },
+    "CL": {
+      "libelle": "Contrat pétrole WTI (NYMEX)",
+      "type": "contrat",
+      "unite": "baril",
+      "taille": 1000,
+      "prix": 61.37
+    },
+    "HO": {
+      "libelle": "Contrat fioul puis diesel ULSD (NYMEX)",
+      "type": "contrat",
+      "unite": "gallon",
+      "taille": 42000,
+      "prix": 2.241
+    },
+    "RB": {
+      "libelle": "Contrat essence RBOB (NYMEX)",
+      "type": "contrat",
+      "unite": "gallon",
+      "taille": 42000,
+      "prix": 1.874
+    },
+    "NG": {
+      "libelle": "Contrat gaz naturel Henry Hub (NYMEX)",
+      "type": "contrat",
+      "unite": "MMBtu",
+      "taille": 10000,
+      "prix": 3.46
+    }
+  },
+  "portefeuilles": {
+    "P1": [
+      {
+        "instrument": "WTI",
+        "quantite": 50000
+      },
+      {
+        "instrument": "CL",
+        "quantite": -25
+      }
+    ],
+    "P2": [
+      {
+        "instrument": "KEROSENE",
+        "quantite": 700000
+      },
+      {
+        "instrument": "FIOUL",
+        "quantite": 500000
+      },
+      {
+        "instrument": "HO",
+        "quantite": -25
+      }
+    ],
+    "P3": [
+      {
+        "instrument": "ESSENCE",
+        "quantite": 600000
+      },
+      {
+        "instrument": "BRENT",
+        "quantite": 15000
+      },
+      {
+        "instrument": "PROPANE",
+        "quantite": -100000
+      },
+      {
+        "instrument": "RB",
+        "quantite": -25
+      },
+      {
+        "instrument": "CL",
+        "quantite": -15
+      }
+    ],
+    "P4": [
+      {
+        "instrument": "GAZ",
+        "quantite": -600000
+      },
+      {
+        "instrument": "WTI",
+        "quantite": -10000
+      },
+      {
+        "instrument": "FIOUL",
+        "quantite": -200000
+      },
+      {
+        "instrument": "DIESEL_LA",
+        "quantite": 100000
+      },
+      {
+        "instrument": "PROPANE",
+        "quantite": 80000
+      },
+      {
+        "instrument": "BRENT",
+        "quantite": 5000
+      },
+      {
+        "instrument": "NG",
+        "quantite": 30
+      },
+      {
+        "instrument": "CL",
+        "quantite": 5
+      }
+    ],
+    "P5": [
+      {
+        "instrument": "WTI",
+        "quantite": -20000
+      },
+      {
+        "instrument": "BRENT",
+        "quantite": 8000
+      },
+      {
+        "instrument": "ESSENCE",
+        "quantite": -300000
+      },
+      {
+        "instrument": "FIOUL",
+        "quantite": 150000
+      },
+      {
+        "instrument": "KEROSENE",
+        "quantite": -400000
+      },
+      {
+        "instrument": "DIESEL_LA",
+        "quantite": 90000
+      },
+      {
+        "instrument": "PROPANE",
+        "quantite": 200000
+      },
+      {
+        "instrument": "GAZ",
+        "quantite": -50000
+      },
+      {
+        "instrument": "CL",
+        "quantite": 40
+      },
+      {
+        "instrument": "HO",
+        "quantite": 6
+      },
+      {
+        "instrument": "RB",
+        "quantite": -2
+      },
+      {
+        "instrument": "NG",
+        "quantite": 3
+      }
+    ]
+  }
+}

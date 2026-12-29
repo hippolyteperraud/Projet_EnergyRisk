@@ -1,0 +1,26 @@
+{
+  "tarifs_du": "28/11/2026",
+  "source": "developers.openai.com/api/docs/pricing, tarif Standard, en dollars par million de jetons ; retraits : developers.openai.com/api/docs/deprecations",
+  "modeles": [
+    {"nom": "gpt-4o-mini", "entree": 0.15, "sortie": 0.60, "raisonnement": false,
+     "note": "IA par défaut du projet ; retirée par OpenAI le 14/01/2027"},
+    {"nom": "gpt-6-luna", "entree": 0.10, "sortie": 0.50, "raisonnement": true,
+     "note": "très bon marché ; remplaçante prévue de gpt-4o-mini"},
+    {"nom": "gpt-5-nano", "entree": 0.05, "sortie": 0.40, "raisonnement": true,
+     "note": "retirée le 11/12/2026 : à tester avant"},
+    {"nom": "gpt-5.6-luna", "entree": 0.20, "sortie": 1.20, "raisonnement": true,
+     "note": ""},
+    {"nom": "gpt-5.4-nano", "entree": 0.20, "sortie": 1.25, "raisonnement": true,
+     "note": "retirée le 01/04/2027"},
+    {"nom": "gpt-4.1-mini", "entree": 0.40, "sortie": 1.60, "raisonnement": false,
+     "note": "retirée le 14/01/2027"},
+    {"nom": "gpt-5-mini", "entree": 0.25, "sortie": 2.00, "raisonnement": true,
+     "note": "retirée le 11/12/2026 : à tester avant"},
+    {"nom": "gpt-5.4-mini", "entree": 0.75, "sortie": 4.50, "raisonnement": true,
+     "note": ""},
+    {"nom": "gpt-4.1", "entree": 2.00, "sortie": 8.00, "raisonnement": false,
+     "note": "chère ; retirée le 14/01/2027"},
+    {"nom": "gpt-4o", "entree": 2.50, "sortie": 10.00, "raisonnement": false,
+     "note": "la plus chère de la liste"}
+  ]
+}

@@ -1,2 +1,0 @@
-# Module Python d'EnergyRisk (Python 3.11 ou plus récent)
-pytest>=8

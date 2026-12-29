@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Fenêtre Position (UC2) : saisie ou modification d'une position ; fenêtre modale. -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fr.insa.energyrisk.controleur.ControleurPosition"
+      spacing="12" prefWidth="520">
+  <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+  <Label text="Position" styleClass="titre"/>
+  <GridPane hgap="10" vgap="10">
+    <columnConstraints>
+      <ColumnConstraints minWidth="90"/>
+      <ColumnConstraints hgrow="ALWAYS"/>
+    </columnConstraints>
+    <Label text="Instrument" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <ComboBox fx:id="choixInstrument" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label text="Sens" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <ChoiceBox fx:id="choixSens" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    <Label text="Quantité" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <HBox spacing="8" alignment="CENTER_LEFT" GridPane.rowIndex="2" GridPane.columnIndex="1">
+      <TextField fx:id="champQuantite" prefColumnCount="12" promptText="ex. 50 000"/>
+      <Label fx:id="libelleUnite" styleClass="discret"/>
+    </HBox>
+  </GridPane>
+  <Label fx:id="libelleErreur" styleClass="erreur" wrapText="true"/>
+  <HBox spacing="8" alignment="CENTER_RIGHT">
+    <Button text="Annuler" onAction="#onAnnuler" cancelButton="true"/>
+    <Button fx:id="boutonValider" text="Valider" onAction="#onValider" defaultButton="true"/>
+  </HBox>
+</VBox>

@@ -1,4 +1,0 @@
-# Module Python d'EnergyRisk (Python 3.11 ou plus récent)
-numpy>=1.26
-pytest>=8
-# Le pipeline n'utilise que la bibliothèque standard (urllib) : il fonctionne derrière un antivirus qui inspecte HTTPS
